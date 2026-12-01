@@ -5,7 +5,7 @@
 # cspell: disable
 
 FROM docker.io/ubuntu:26.10
-USER root
+USER 0
 
 # -----------------------------------------------
 # ----  Environment  ----------------------------
