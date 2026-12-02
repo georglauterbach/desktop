@@ -250,6 +250,8 @@
   // * extensions::ms-vscode.remote*
   //"remote.localPortHost": "allInterfaces",
   "remote.autoForwardPorts": false,
+  // * extensions::redhat
+  "redhat.telemetry.enabled": false,
   // * extensions::timonwong.shellcheck
   "shellcheck.enable": true,
   "shellcheck.enableQuickFix": true,
