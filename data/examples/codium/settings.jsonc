@@ -3,10 +3,13 @@
   //
   // cSpell:enable
   //
-  // ? AI (in conjunction with https://stackoverflow.com/a/79534407)
+  // ? ai (+ https://stackoverflow.com/a/79534407)
+  // * ai::vs code + vs codium
   "chat.disableAIFeatures": true,
   "chat.agent.enabled": false,
   "chat.extensionTools.enabled": false,
+  // * ai::grok build
+  "cursor.composer.queueMessageDefaultBehavior": "steer",
   // ? breadcrumbs
   "breadcrumbs.enabled": true,
   "breadcrumbs.filePath": "on",
@@ -95,14 +98,6 @@
   "update.mode": "none",
   // ? terminal
   "terminal.external.linuxExec": "alacritty",
-  "terminal.integrated.initialHint": false,
-  "terminal.integrated.fontFamily": "JetBrainsMono Nerd Font,FiraCode Nerd Font,Consolas",
-  "terminal.integrated.fontLigatures.enabled": true,
-  "terminal.integrated.tabs.enabled": true,
-  "terminal.integrated.showExitAlert": false,
-  "terminal.integrated.enableMultiLinePasteWarning": "never",
-  "terminal.integrated.shellIntegration.enabled": false,
-  "terminal.integrated.sendKeybindingsToShell": false,
   "terminal.integrated.commandsToSkipShell": [
     "workbench.action.findInFiles",
     "workbench.action.toggleSidebarVisibility",
@@ -111,8 +106,16 @@
     "composer.sendToAgend",
     "aichat.newchataction"
   ],
-  "terminal.integrated.minimumContrastRatio": 1,
   "terminal.integrated.enableKittyKeyboardProtocol": true,
+  "terminal.integrated.enableMultiLinePasteWarning": "never",
+  "terminal.integrated.fontFamily": "JetBrainsMono Nerd Font,FiraCode Nerd Font,Consolas",
+  "terminal.integrated.fontLigatures.enabled": true,
+  "terminal.integrated.initialHint": false,
+  "terminal.integrated.minimumContrastRatio": 1,
+  "terminal.integrated.showExitAlert": false,
+  "terminal.integrated.sendKeybindingsToShell": false,
+  "terminal.integrated.shellIntegration.enabled": false,
+  "terminal.integrated.tabs.enabled": true,
   "terminal.integrated.textBlinking": true,
   // ? window
   "window.autoDetectColorScheme": true,
@@ -153,6 +156,7 @@
   "workbench.editor.pinnedTabSizing": "compact",
   // * workbench::miscellaneous
   "workbench.browser.showInTitleBar": false,
+  "workbench.layoutControl.enabled": false,
   "workbench.navigationControl.enabled": false,
   "workbench.startupEditor": "none",
   // ? extensions
@@ -319,6 +323,9 @@
   //
   // ? languages
   // * languages::asciidoc
+  "asciidoc.antora.showEnableAntoraPrompt": false,
+  "asciidoc.preview.scrollEditorWithPreview": false,
+  "asciidoc.preview.scrollPreviewWithEditor": false,
   "[asciidoc]": {
     "editor.wordWrap": "bounded",
     "editor.quickSuggestions": {
@@ -327,7 +334,11 @@
       "other": true
     }
   },
+  // * languages::json
+  "json.schemaDownload.enable": true,
   // * languages::markdown
+  "markdown.preview.scrollEditorWithPreview": false,
+  "markdown.preview.scrollPreviewWithEditor": false,
   "[markdown]": {
     "editor.wordWrap": "bounded",
     "editor.quickSuggestions": {
@@ -336,11 +347,9 @@
       "other": true
     }
   },
-  "markdown.preview.scrollEditorWithPreview": false,
-  "markdown.preview.scrollPreviewWithEditor": false,
-  // ? Cursor
-  "workbench.layoutControl.enabled": false,
-  "workbench.agentsWindowButton.enabled": false,
+  // * languages::shell
+  "shellcheck.executablePath": "/home/lauter_g/.local/bin/shellcheck",
+  "shellcheck.watchConfigFiles.workspace": true
   // ? dynamic
   //
   // ? comments
@@ -351,11 +360,6 @@
 
     === Miscellaneous
 
-
-    - AsciiDoc: asciidoctor.asciidoctor-vscode
-      "asciidoc.antora.showEnableAntoraPrompt": false,
-      "asciidoc.preview.scrollEditorWithPreview": false,
-      "asciidoc.preview.scrollPreviewWithEditor": false,
     - C/C++: llvm-vs-code-extensions.vscode-clangd
     - BATS (Bash Tests): jetmartin.bats
     - Docker: ms-azuretools.vscode-docker
