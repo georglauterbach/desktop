@@ -3,7 +3,7 @@
 
 | Property      | Description                                                                   |
 | :------------ | :---------------------------------------------------------------------------- |
-| Distribution  | Ubuntu <= 26.10 and >= 26.04 with GTK4 >= 4.24                                |
+| Host          | Ubuntu <= 26.10 and >= 26.04 with GTK4 >= 4.24                                |
 | Programs      | See the ["Programs" section below](#programs)                                 |
 | Theme         | See the ["Theme" section below](#theme)                                       |
 | Configuration | Files contained in [`data/home/`](data/home/) go into `${HOME}`               |
@@ -53,7 +53,7 @@ The following packages are built from source:
 
 ## Theme
 
-The colors are based on [Evergruv](https://github.com/georglauterbach/evergruv). The system theme is a [custom-built](#installation), patched version of [libadwaita](https://gitlab.gnome.org/GNOME/libadwaita) (a GNOME platform library) also called Evergruv. The `Evergruv` and `Evergruv-dark` icon themes are Adwaita with green and yellow folders, respectively, and inherit all other icons from Adwaita. They are derived from the installed Adwaita icons on the host by running [`data/theme/patch_adwaita_icons.sh`](./data/theme/patch_adwaita_icons.sh).
+The colors are based on [Evergruv](https://github.com/georglauterbach/evergruv). The system theme is a [custom-built](#installation), patched version of [libadwaita](https://gitlab.gnome.org/GNOME/libadwaita) (a GNOME platform library) also called Evergruv. The `Evergruv` and `Evergruv-dark` icon themes are Adwaita with green and yellow folders, respectively, and inherit all other icons from Adwaita.
 
 ## Licensing
 
