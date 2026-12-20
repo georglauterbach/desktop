@@ -28,7 +28,7 @@
   "editor.cursorSmoothCaretAnimation": "on",
   "editor.hideCursorInOverviewRuler": true,
   // * editor::font
-  "editor.fontFamily": "JetBrainsMono Nerd Font,FiraCode Nerd Font,Consolas",
+  "editor.fontFamily": "JetBrainsMono Nerd Font,FiraCode Nerd Font",
   "editor.fontSize": 13,
   "editor.fontLigatures": true,
   // * editor::guides
@@ -99,16 +99,18 @@
   // ? terminal
   "terminal.external.linuxExec": "alacritty",
   "terminal.integrated.commandsToSkipShell": [
+    // cSpell: disable
     "workbench.action.findInFiles",
     "workbench.action.toggleSidebarVisibility",
     "workbench.view.explorer",
     // * Cursor
-    "composer.sendToAgend",
+    "composer.sendToAgent",
     "aichat.newchataction"
+    // cSpell: enable
   ],
   "terminal.integrated.enableKittyKeyboardProtocol": true,
   "terminal.integrated.enableMultiLinePasteWarning": "never",
-  "terminal.integrated.fontFamily": "JetBrainsMono Nerd Font,FiraCode Nerd Font,Consolas",
+  "terminal.integrated.fontFamily": "JetBrainsMono Nerd Font,FiraCode Nerd Font",
   "terminal.integrated.fontLigatures.enabled": true,
   "terminal.integrated.initialHint": false,
   "terminal.integrated.minimumContrastRatio": 1,
@@ -134,9 +136,11 @@
   "workbench.activityBar.location": "top",
   "workbench.secondarySideBar.defaultVisibility": "hidden",
   // * workbench::color & icon theme
+  // cSpell: disable
   "workbench.iconTheme": "gruvbox-material-icons",
   "workbench.preferredDarkColorTheme": "Evergruv (Gruvbox Material) Dark",
   "workbench.preferredLightColorTheme": "Evergruv (Everforest) Light",
+  // cSpell: enable
   // * workbench::editor
   // * workbench::editor::limit
   "workbench.editor.limit.value": 5,
@@ -159,6 +163,7 @@
   "workbench.layoutControl.enabled": false,
   "workbench.navigationControl.enabled": false,
   "workbench.startupEditor": "none",
+  // cSpell: disable
   // ? extensions
   "extensions.ignoreRecommendations": true,
   // * extensions::aaron-bond.better-comments

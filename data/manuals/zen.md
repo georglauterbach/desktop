@@ -2,6 +2,8 @@
 zen: 1.23.3b
 ---
 
+<!-- cSpell: ignore echconfig tabbrowser -->
+
 # Zen Browser
 
 ## Disable Encrypted Client-Hello (ECH)

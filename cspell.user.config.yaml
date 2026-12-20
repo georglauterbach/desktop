@@ -1,26 +1,56 @@
 ---
 ignorePaths:
-  - programs/.*
+  - programs/.apt/
+  - programs/.cache/
+  - programs/.out/
+  - programs/.src/
 
 words:
+  - passwordless
   - sandboxed
 
 ignoreWords:
   - adwaita
   - alsa
+  - autofetch
+  - autohide
+  - awww
   - buildtype
-  - fira
+  - bwrap
+  - evergruv
+  - firacode
   - flathub
   - flatpak
   - flatpaks
   - glycin
   - ianny
+  - ironbar
+  - libadwaita
+  - libasound
   - libexec
+  - libicui
   - libinput
+  - libpam
+  - lightctl
   - metainfo
+  - patchelf
   - patorjk
+  - pipewire
+  - rofi
+  - satty
   - screenrec
-  - SWAYSOCK
+  - shikane
+  - shikanectl
+  - swayfx
+  - swayidle
+  - swaylock
   - vtdn
   - warnlevel
+  - wireplumber
+  - wleave
+  - wlsunset
   - xtype
+  - xwayland
+  - yubico
+  - yubikey
+  - yubikeys

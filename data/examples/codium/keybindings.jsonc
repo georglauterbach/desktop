@@ -215,7 +215,7 @@
         "command": "-markdown.extension.editing.toggleBold",
         "when": "editorTextFocus && !editorReadonly && editorLangId == 'markdown'"
     },
-    // ? TERMINAL::MAXIMISE
+    // ? TERMINAL::MAXIMIZE
     //   ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
     {
         "key": "ctrl+alt+[Equal]",

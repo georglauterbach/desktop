@@ -2,6 +2,8 @@
 ubuntu: 24.04
 ---
 
+<!-- cSpell: ignore drduh fcfg pamu -->
+
 # Yubikey
 
 ## PAM
@@ -20,7 +22,7 @@ pamu2fcfg -n >>"${HOME}/.config/Yubico/u2f_keys"
 
 sudo bash
 cat >/etc/pam.d/common-u2f <<"EOF"
-# enable passwordless auuthentication via Yubikeys
+# enable passwordless authentication via Yubikeys
 auth    sufficient                      pam_u2f.so
 EOF
 ```
