@@ -239,13 +239,13 @@ RUN __build wlroots meson_ninja      \
         -D libliftoff=enabled
 
 RUN __git_clone https://github.com/wlrfx/scenefx.git \
-    __commit_id b96cb6c923b8bf721ad11fa2136fe070d9adc2dd
+    __commit_id 40c7188fe44e0701987ae690f7bbef7376efa8d4
 RUN __build scenefx meson_ninja \
         -D examples=false       \
         -D color-management=enabled
 
 RUN __git_clone https://github.com/WillPower3309/swayfx.git \
-    __commit_id 98429c6f98f77b08b10e8cedd780966a4fe446fc
+    __commit_id 4bc2e5f8986562fdc5bd972a6500b82fe954b77e
 RUN __apt_install libjson-c-dev
 RUN __build swayfx meson_ninja        \
         -D default-wallpaper=false    \
