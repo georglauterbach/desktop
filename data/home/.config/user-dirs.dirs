@@ -5,9 +5,9 @@
 # homedir-relative path, or XDG_xxx_DIR="/yyy", where /yyy is an
 # absolute path. No other format is supported.
 #
-XDG_DOWNLOAD_DIR="${HOME}/downloads"
-XDG_DOCUMENTS_DIR="${HOME}/documents"
-#XDG_DESKTOP_DIR="${HOME}/tmp"
+XDG_DOWNLOAD_DIR="$HOME/downloads"
+XDG_DOCUMENTS_DIR="$HOME/documents"
+#XDG_DESKTOP_DIR="$HOME/tmp"
 #XDG_TEMPLATES_DIR="$HOME/Templates"
 #XDG_PUBLICSHARE_DIR="$HOME/Public"
 #XDG_MUSIC_DIR="$HOME/Music"

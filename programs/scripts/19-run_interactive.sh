@@ -11,12 +11,12 @@ source "${SCRIPT_DIR}/00-env.sh"
 require_run_as_user
 require_command podman
 
-mkdir -p "${OUT_DIR}"
+mkdir -p "${APT_DIR}"/{cache,lists} "${CACHE_DIR}" "${SRC_DIR}"
 
 log_info 'Running interactive container for testing purposes'
-podman run --rm --interactive --tty              \
-  --volume "${APT_DIR}/cache:/var/cache/apt"     \
+podman run --rm --interactive --tty \
+  --volume "${APT_DIR}/cache:/var/cache/apt" \
   --volume "${APT_DIR}/lists:/var/lib/apt/lists" \
-  --volume "${CACHE_DIR}:/root/.cache"           \
-  --volume "${SRC_DIR}:/src"                     \
+  --volume "${CACHE_DIR}:/root/.cache" \
+  --volume "${SRC_DIR}:/src" \
   "${IMAGE_TAG}" bash

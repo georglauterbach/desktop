@@ -4,6 +4,7 @@ ignorePaths:
   - programs/.cache/
   - programs/.out/
   - programs/.src/
+  - '**/*.svg'
 
 words:
   - passwordless
@@ -12,45 +13,88 @@ words:
 ignoreWords:
   - adwaita
   - alsa
+  - animatedlistitem
   - autofetch
   - autohide
   - awww
+  - bindmode
+  - bindsym
+  - bonazzi
   - buildtype
   - bwrap
+  - combi
+  - daea
+  - dmenu
+  - dpms
+  - drun
+  - dwtp
   - evergruv
+  - filippo
   - firacode
   - flathub
   - flatpak
   - flatpaks
   - glycin
+  - gsettings
+  - headerbar
+  - hintfull
+  - hintstyle
   - ianny
+  - inact
+  - inputbar
   - ironbar
+  - keybind
+  - keybinds
   - libadwaita
   - libasound
   - libexec
   - libicui
   - libinput
   - libpam
+  - libsecret
   - lightctl
+  - listview
+  - lname
+  - lockscreen
+  - mainbox
   - metainfo
+  - modelbutton
+  - nodeadkeys
+  - numlock
   - patchelf
   - patorjk
   - pipewire
+  - poweroff
+  - powerprofile
+  - powerprofilesctl
+  - publicshare
+  - rasi
+  - reider
+  - rgba
   - rofi
   - satty
   - screenrec
   - shikane
   - shikanectl
+  - sigusr
+  - stylesheet
   - swayfx
   - swayidle
   - swaylock
+  - swaymsg
+  - swaync
+  - swaysock
+  - titlebar
   - vtdn
   - warnlevel
   - wireplumber
   - wleave
   - wlsunset
+  - wpctl
+  - xsettingsd
   - xtype
   - xwayland
   - yubico
   - yubikey
   - yubikeys
+  - zerosize

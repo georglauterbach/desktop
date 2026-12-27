@@ -11,7 +11,7 @@ source "${SCRIPT_DIR}/00-env.sh"
 require_run_as_root
 
 log_info 'Setting up Alacritty as the default x-terminal-emulator'
-update-alternatives --install  \
+update-alternatives --install \
   /usr/bin/x-terminal-emulator \
-  x-terminal-emulator          \
+  x-terminal-emulator \
   /usr/local/bin/alacritty 50

@@ -253,18 +253,12 @@ popover.menu modelbutton {
 /* ----  End Modules  ------------------------ */
 /* ------------------------------------------- */
 
-#bar #cpu,
-#bar .power_profiles {
+#bar #cpu {
   background-color: var(--orange);
 }
 
 #bar #memory {
   background-color: var(--yellow);
-}
-
-#bar #network {
-  background-color: var(--green);
-  min-width: 15em;
 }
 
 #bar .battery {

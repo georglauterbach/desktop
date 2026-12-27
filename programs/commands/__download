@@ -1,0 +1,16 @@
+#! /usr/bin/env bash
+
+# Downloads a file unless it exists already, and verifies its checksum.
+
+set -eE -u -o pipefail
+shopt -s inherit_errexit
+
+readonly URI=${1:?URI is required}
+readonly CHECKSUM=${2:?SHA256 checksum is required}
+readonly TARGET=${3:?target path is required}
+
+if ! sha256sum --check --status <<<"${CHECKSUM}  ${TARGET}" 2>/dev/null; then
+  mkdir --parents "$(dirname "${TARGET}")"
+  curl -sSfL -o "${TARGET}" "${URI}"
+  sha256sum --check --quiet <<<"${CHECKSUM}  ${TARGET}"
+fi

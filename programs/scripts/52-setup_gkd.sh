@@ -11,5 +11,6 @@ source "${SCRIPT_DIR}/00-env.sh"
 require_run_as_user
 
 log_info 'Stopping potentially enabled gnome-keyring-daemon systemd-user-services'
-systemctl --user disable --now gnome-keyring-daemon.{socket,service} 2>/dev/null
+systemctl --user disable --now gnome-keyring-daemon.{socket,service} \
+  || log_warn 'Could not disable the services for the current user (they may not exist)'
 sudo systemctl --user disable --global gnome-keyring-daemon.{socket,service}

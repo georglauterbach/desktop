@@ -14,7 +14,13 @@ source "${SCRIPT_DIR}/00-env.sh"
 require_run_as_user
 require_command lief-patchelf
 
-function patchelf() { lief-patchelf "${@}" ; }
+FAILURES=0
+
+function patch_file() {
+  lief-patchelf "${@}" && return 0
+  log_warn "Patching failed: lief-patchelf ${*}"
+  FAILURES=$((FAILURES + 1))
+}
 
 log_info "Deleting empty directories in '${OUT_DIR}'"
 find "${OUT_DIR}" -type d -empty -delete
@@ -28,9 +34,9 @@ while read -r SHARED_OBJECT; do
   # lief-patchelf (0.17.0) corrupts the GNU hash table of libicui18n, so none
   # of its symbols resolve; executables' RPATHs still cover its dependencies.
   [[ ${SHARED_OBJECT} == */libicui18n.so* ]] && continue
-  patchelf --remove-rpath                                "${SHARED_OBJECT}" || :
-  patchelf --set-rpath "${OUT_DIR}/lib/x86_64-linux-gnu" "${SHARED_OBJECT}" || :
-  patchelf --force-rpath                                 "${SHARED_OBJECT}" || :
+  patch_file --remove-rpath "${SHARED_OBJECT}"
+  patch_file --set-rpath "${OUT_DIR}/lib/x86_64-linux-gnu" "${SHARED_OBJECT}"
+  patch_file --force-rpath "${SHARED_OBJECT}"
 done < <(command find "${OUT_DIR}/lib/" -type f -name '*.so*')
 
 while read -r EXECUTABLE; do
@@ -41,8 +47,13 @@ while read -r EXECUTABLE; do
 
   [[ $(file --mime-type --brief "${EXECUTABLE}") == *executable* ]] || continue
 
-  patchelf --remove-rpath                                                           "${EXECUTABLE}" || :
-  patchelf --set-rpath       "${OUT_DIR}/lib/x86_64-linux-gnu"                      "${EXECUTABLE}" || :
-  patchelf --set-interpreter "${OUT_DIR}/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2" "${EXECUTABLE}" || :
-  patchelf --force-rpath                                                            "${EXECUTABLE}" || :
+  patch_file --remove-rpath "${EXECUTABLE}"
+  patch_file --set-rpath "${OUT_DIR}/lib/x86_64-linux-gnu" "${EXECUTABLE}"
+  patch_file --set-interpreter "${OUT_DIR}/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2" "${EXECUTABLE}"
+  patch_file --force-rpath "${EXECUTABLE}"
 done < <(command find "${OUT_DIR}" -type f -executable)
+
+if [[ ${FAILURES} -gt 0 ]]; then
+  log_error "${FAILURES} patch command(s) failed"
+  exit 1
+fi

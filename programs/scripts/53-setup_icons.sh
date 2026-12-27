@@ -31,29 +31,28 @@ icons_build() {
   theme_dir="${ICONS_DIR}/${1}"
   rm -rf "${theme_dir}"
 
-  for icon in                                                \
-    "${ADWAITA_DIR}"/scalable/places/folder*.svg             \
-    "${ADWAITA_DIR}"/scalable/places/network-workgroup.svg   \
-    "${ADWAITA_DIR}"/scalable/places/user-bookmarks.svg      \
-    "${ADWAITA_DIR}"/scalable/places/user-desktop.svg        \
-    "${ADWAITA_DIR}"/scalable/places/user-home.svg           \
-    "${ADWAITA_DIR}"/scalable/status/folder-open.svg         \
+  for icon in \
+    "${ADWAITA_DIR}"/scalable/places/folder*.svg \
+    "${ADWAITA_DIR}"/scalable/places/network-workgroup.svg \
+    "${ADWAITA_DIR}"/scalable/places/user-bookmarks.svg \
+    "${ADWAITA_DIR}"/scalable/places/user-desktop.svg \
+    "${ADWAITA_DIR}"/scalable/places/user-home.svg \
+    "${ADWAITA_DIR}"/scalable/status/folder-open.svg \
     "${ADWAITA_DIR}"/scalable/mimetypes/inode-directory.svg
   do
     target="${theme_dir}/${icon#"${ADWAITA_DIR}/"}"
     mkdir -p "${target%/*}"
-    sed -e "${2}" "${icon}" > "${target}"
+    sed -e "${2}" "${icon}" >"${target}"
 
     # A release that redraws the folders in new blues would otherwise leave
     # them blue without anyone noticing.
-    if cmp -s "${icon}" "${target}"
-    then
+    if cmp -s "${icon}" "${target}"; then
       echo "ERROR: '${icon}' contains none of the known blues - update the color maps" >&2
       exit 1
     fi
   done
 
-  cat > "${theme_dir}/index.theme" << EOF
+  cat >"${theme_dir}/index.theme" <<EOF
 [Icon Theme]
 Name=${1}
 Comment=Adwaita with Evergruv folders

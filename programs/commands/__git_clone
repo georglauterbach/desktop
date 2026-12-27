@@ -26,7 +26,7 @@ function parse_arguments() {
     GIT_REV=${3:?git revision is required}
     GIT_REV_LEN=$(printf '%s' "${GIT_REV}" | wc --chars)
     if [[ ${GIT_REV_LEN} -ne 40 ]] && [[ ${GIT_REV_LEN} -ne 64 ]]; then
-      _log error "commit ID '${GIT_REV}' for '${PROJECT_NAME}' must be 40 (SHA1) or 60 (SHA256) characters long" >&2
+      _log error "commit ID '${GIT_REV}' for '${PROJECT_NAME}' must be 40 (SHA1) or 64 (SHA256) characters long" >&2
       exit 1
     fi
     GIT_CLONE_CMD+=(--revision "${GIT_REV}")
@@ -76,7 +76,7 @@ function main() {
   elif [[ ${GIT_PINNED_TO} == tag ]]; then
     _log info "project is pinned to tag '${GIT_REV}', not pulling"
   else
-    __log info "project is not pinned (revision is '${GIT_REV}'), pulling"
+    _log info "project is not pinned (revision is '${GIT_REV}'), pulling"
     git -C "${PROJECT_NAME}" pull
   fi
 }

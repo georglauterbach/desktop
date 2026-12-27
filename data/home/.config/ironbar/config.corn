@@ -90,29 +90,11 @@ let {
     interval.cpu = 5
   }
 
-  $power_profiles = {
-    type = "power_profiles"
-
-    profiles.performance.when = "performance"
-    profiles.performance.icon = ""
-    tooltip = ""
-  }
-
   $memory = {
     type = "sys_info"
     name = "memory"
     format = [ " {memory_used#Gi: <4.1}Gi" ]
     interval.memory = 10
-  }
-
-  // ponytail: fixed kB/s; Ironbar cannot auto-scale units like Waybar;
-  // `max` approximates the default-route adapter (a sum counts tunnels twice)
-  $network = {
-    type = "sys_info"
-    name = "network"
-    format = [ "󰌘 {net_down@max#k: <5.1}kB/s  |{net_up@max#k: <5.1}kB/s " ]
-    interval.networks = 5
-    tooltip = "{{5000:ip -json -4 route get 1.1.1.1 | jq -r '.[0] | \"󰩟 \" + .prefsrc + \"@\" + .dev + \" via \" + (.gateway // \"-\")'}}"
   }
 
   // `{percentage}` cannot be padded, so the icons carry trailing spaces that

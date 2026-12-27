@@ -5,11 +5,11 @@ function log_info() {
 }
 
 function log_warn() {
-  echo -e "$(date --iso-8601=s) \e[1;33m WARN\e[0;1m ${*}\e[0m" 2>&2
+  echo -e "$(date --iso-8601=s) \e[1;33m WARN\e[0;1m ${*}\e[0m" >&2
 }
 
 function log_error() {
-  echo -e "$(date --iso-8601=s) \e[1;31mERROR\e[0;1m ${*}\033[0m" 2>&2
+  echo -e "$(date --iso-8601=s) \e[1;31mERROR\e[0;1m ${*}\033[0m" >&2
 }
 
 function require_command() {
@@ -35,7 +35,7 @@ function require_run_as_user() {
 }
 
 if [[ ! -v SCRIPT_DIR ]]; then
-  log_error 'The environment variable 'SCRIPT_DIR' is required' >&2
+  log_error "The environment variable 'SCRIPT_DIR' is required" >&2
   exit 1
 fi
 
