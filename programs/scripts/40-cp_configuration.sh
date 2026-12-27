@@ -11,7 +11,7 @@ source "${SCRIPT_DIR}/00-env.sh"
 require_run_as_user
 
 log_info 'Copying user configuration files'
-cp "${@:---update=older}" --recursive                                \
+cp "${@:---update=older}" --recursive \
   "$(realpath -eL "${BASE_DIR}/..")/data/home/"{.config,.local,.var} \
   "${HOME}"
 

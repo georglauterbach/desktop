@@ -4,9 +4,10 @@ set -eE -u -o pipefail
 shopt -s inherit_errexit
 
 function copy_shared_objects_from_file() {
+  local OBJECT FILE LINK_TARGET LINK_TARGET_COPY
   OBJECT=${1:?A path to copy shared objects from is required}
   [[ -f ${OBJECT} ]] || return 0
-  file "${OBJECT}" | grep --quiet 'dynamically linked' || return 0
+  [[ $(file "${OBJECT}") == *'dynamically linked'* ]] || return 0
   strip --strip-all "${OBJECT}"
 
   while read -r _ _ FILE _; do
@@ -39,7 +40,7 @@ function copy_shared_objects_from_file() {
 
 __log info 'Finalizing runtime libraries'
 
-for PROGRAM in "${__INSTALLATION_PREFIX}/bin/"* ; do
+for PROGRAM in "${__INSTALLATION_PREFIX}/bin/"*; do
   copy_shared_objects_from_file "${PROGRAM}"
 done
 
@@ -49,5 +50,5 @@ done
 
 find "${__INSTALLATION_PREFIX}/lib/x86_64-linux-gnu/"{pipewire-0.3,spa-0.2,wireplumber-0.5} \
   -type f -name '*.so' | while read -r PLUGIN; do
-  copy_shared_objects_from_file "${PLUGIN}"
-done
+    copy_shared_objects_from_file "${PLUGIN}"
+  done

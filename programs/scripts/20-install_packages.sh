@@ -13,20 +13,23 @@ require_run_as_root
 # cSpell: disable
 PACKAGES=(
   # ? theme & icons
-  adwaita-icon-theme     # icon theme
+  adwaita-icon-theme # icon theme
   # ? fonts
-  fonts-font-awesome     # Font Awesome
-  fonts-ubuntu           # default Ubuntu (Sans) font
+  fonts-font-awesome # Font Awesome
+  fonts-ubuntu       # default Ubuntu (Sans) font
   # ? graphics
-  mesa-vulkan-drivers    # Vulkan (graphics API) drivers by MESA
-  libvulkan1             # Vulkan loader
-  vulkan-tools           # utilities for Vulkan
+  mesa-vulkan-drivers # Vulkan (graphics API) drivers by MESA
+  libvulkan1          # Vulkan loader
+  vulkan-tools        # utilities for Vulkan
   # ? miscellaneous
-  dex                    # desktop-file application launcher
-  git                    # version control system
-  rtkit                  # userland real-time scheduling
+  dex          # desktop-file application launcher
+  git          # version control system
+  jq           # JSON processor (used by Sway key bindings)
+  libinput-bin # udev rules and helpers for libinput
+  rtkit        # userland real-time scheduling
+  wl-clipboard # clipboard access on Wayland (used for screenshots)
   # wdisplays              # arrange displays on Wayland
-  xdg-utils              # common XDG utilities
+  xdg-utils # common XDG utilities
 )
 # cSpell: enable
 

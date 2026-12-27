@@ -36,9 +36,9 @@ function set_theme_flatpak() {
   if [[ -s ${HOME}/.local/share/flatpak/overrides/global ]]; then
     # GTK_THEME would bypass the portal, which already hands sandboxed apps the
     # theme name and color scheme the host uses; drop it from older overrides.
-    sed --in-place --regexp-extended               \
-      -e "s|~|${HOME}|g"                           \
-      -e '/^GTK_THEME=/d'                          \
+    sed --in-place --regexp-extended \
+      -e "s|~|${HOME}|g" \
+      -e '/^GTK_THEME=/d' \
       -e "s|(ICON_THEME=).*|\1${ICON_THEME_NAME}|" \
       "${HOME}"/.local/share/flatpak/overrides/global
 
@@ -46,8 +46,10 @@ function set_theme_flatpak() {
     # that recolors libadwaita (GTK4) and the `settings.ini` that selects the
     # GTK3 variant once the host's directories are shared with it.
     flatpak override --user --filesystem=xdg-config/gtk-3.0:ro \
-      --filesystem=xdg-config/gtk-4.0:ro                       \
-      || { log_warn 'Could not share the GTK configuration with Flatpak apps' ; return 1 ; }
+      --filesystem=xdg-config/gtk-4.0:ro \
+      || {
+        log_warn 'Could not share the GTK configuration with Flatpak apps'; return 1
+      }
   fi
 }
 
@@ -83,22 +85,31 @@ function set_theme_gtk() {
   done
 
   gsettings set org.gnome.desktop.interface gtk-theme "${GTK_THEME_NAME}" \
-    || { log_warn 'Could not set GTK theme' ; return 1 ; }
+    || {
+      log_warn 'Could not set GTK theme'; return 1
+    }
   gsettings set org.gnome.desktop.interface icon-theme "${ICON_THEME_NAME}" \
-    || { log_warn 'Could not set GTK icon theme' ; return 1 ; }
+    || {
+      log_warn 'Could not set GTK icon theme'; return 1
+    }
   gsettings set org.gnome.desktop.interface cursor-theme "${CURSOR_THEME_NAME}" \
-    || { log_warn 'Could not set cursor theme' ; return 1 ; }
+    || {
+      log_warn 'Could not set cursor theme'; return 1
+    }
   gsettings set org.gnome.desktop.interface color-scheme "prefer-${THEME_VARIANT}" \
-    || { log_warn 'Could not set GTK color scheme preference' ; return 1 ; }
+    || {
+      log_warn 'Could not set GTK color scheme preference'; return 1
+    }
 
   if "${FORCE}"; then
     rm --force --recursive "${HOME}/.cache/"gtk-{3,4}.0 \
-      || { log_warn "Could not delete GTK cache" ; return 1 ; }
-    gtk-update-icon-cache --force 2>/dev/null || :
+      || {
+        log_warn "Could not delete GTK cache"; return 1
+      }
   fi
 
-  gsettings set org.gnome.desktop.interface font-name           'Ubuntu Sans 12'
-  gsettings set org.gnome.desktop.interface document-font-name  'Ubuntu Sans 12'
+  gsettings set org.gnome.desktop.interface font-name 'Ubuntu Sans 12'
+  gsettings set org.gnome.desktop.interface document-font-name 'Ubuntu Sans 12'
   gsettings set org.gnome.desktop.interface monospace-font-name 'JetBrainsMono Nerd Font 11'
 
   rm --force "${HOME}/.config/gtk-4.0/colors.css"
@@ -135,9 +146,9 @@ function set_theme_shell() {
 
     if [[ -s "${__HERMES__SHELLS_TO_UPDATE}.exit" ]]; then
       # shellcheck disable=SC2217
-      mv --force "${__HERMES__SHELLS_TO_UPDATE}.exit" "${__HERMES__SHELLS_TO_UPDATE}" < /dev/null
+      mv --force "${__HERMES__SHELLS_TO_UPDATE}.exit" "${__HERMES__SHELLS_TO_UPDATE}" </dev/null
     fi
-  } 3< "${__HERMES__SHELLS_TO_UPDATE}"
+  } 3<"${__HERMES__SHELLS_TO_UPDATE}"
 }
 
 function set_theme_sway() {
@@ -233,20 +244,20 @@ function main() {
 
   while [[ ${#} -gt 0 ]]; do
     case "${1:-}" in
-      ( l | light ) ;;
+      (l | light) ;;
 
-      ( d | dark )
+      (d | dark)
         THEME_VARIANT=dark
         PREFER_DARK=1
         ICON_THEME_NAME+=-${THEME_VARIANT}
         ;;
 
-      ( -f | --force )
+      (-f | --force)
         FORCE=true
         log_info 'Forcing update'
         ;;
 
-      ( * )
+      (*)
         echo -e "\033[1;31mERROR\033[0m Argument '${1:-}' is invalid - use 'light|l' or 'dark|d' or '-f|--force'" >&2
         exit 1
         ;;
@@ -255,7 +266,7 @@ function main() {
   done
 
   # The Evergruv icon themes only recolor Adwaita's folders (see
-  # `data/theme/patch_adwaita_icons.sh`) and ship no cursors.
+  # `programs/scripts/53-setup_icons.sh`) and ship no cursors.
   readonly CURSOR_THEME_NAME=Adwaita
 
   readonly THEME_VARIANT ICON_THEME_NAME GTK_THEME_NAME PREFER_DARK FORCE
@@ -264,17 +275,17 @@ function main() {
   local job_id job_result job_name exit_code=0
   declare -A job_name_mapping=()
 
-  run_update_async shell                  set_theme_shell
-  run_update_async Alacritty              set_theme_alacritty
-  run_update_async Flatpak                set_theme_flatpak
-  run_update_async GTK                    set_theme_gtk
-  run_update_async Rofi                   set_theme_rofi
-  run_update_async Sway                   set_theme_sway
-  run_update_async Swaylock               set_theme_swaylock
+  run_update_async shell set_theme_shell
+  run_update_async Alacritty set_theme_alacritty
+  run_update_async Flatpak set_theme_flatpak
+  run_update_async GTK set_theme_gtk
+  run_update_async Rofi set_theme_rofi
+  run_update_async Sway set_theme_sway
+  run_update_async Swaylock set_theme_swaylock
   run_update_async SwayNotificationCenter set_theme_swaync
-  run_update_async wallpaper              set_theme_wallpaper
-  run_update_async Wleave                 set_theme_wleave
-  run_update_async X11                    set_theme_x11
+  run_update_async wallpaper set_theme_wallpaper
+  run_update_async Wleave set_theme_wleave
+  run_update_async X11 set_theme_x11
 
   while [[ -n $(jobs -p || :) ]]; do
     job_result=0
@@ -282,20 +293,20 @@ function main() {
     job_name=${job_name_mapping[${job_id}]}
 
     case "${job_result:-0}" in
-      ( 0 )
+      (0)
         log_info "Updated ${job_name}"
         ;;
 
-      ( 1 )
+      (1)
         log_warn "Update of ${job_name} failed"
         exit_code=1
         ;;
 
-      ( 2 )
+      (2)
         log_debug "No update of ${job_name} performed"
         ;;
 
-      ( * )
+      (*)
         log_warn "Unknown error occurred during update of ${job_name}"
         exit_code=1
         ;;

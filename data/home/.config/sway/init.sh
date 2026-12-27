@@ -4,14 +4,17 @@ set +eE -u -o pipefail
 shopt -s inherit_errexit
 
 function set_wallpaper() {
-  for _ in {1..20}; do awww query &>/dev/null && break; sleep 0.1; done
+  for _ in {1..20}; do
+    awww query &>/dev/null && break
+    sleep 0.1
+  done
   awww img "${HOME}/.config/sway/theme/wallpaper" --transition-type fade --transition-duration 0.4
 }
 
 # Some variables need to be exported to systemd and/or dbus activation
 # environments so tools that rely on them work properly.
 readonly ENVIRONMENT=(DISPLAY WAYLAND_DISPLAY SWAYSOCK I3SOCK)
-systemctl --user import-environment          "${ENVIRONMENT[@]}"
+systemctl --user import-environment "${ENVIRONMENT[@]}"
 dbus-update-activation-environment --systemd "${ENVIRONMENT[@]}" || :
 
 # `xdg-desktop-portal.service` (and the other portals) declare

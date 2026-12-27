@@ -38,14 +38,14 @@ function setup_environment() {
 
   log info 'Setting up environment for Sway'
 
-  export_env WLR_RENDERER        vulkan
+  export_env WLR_RENDERER vulkan
   export_env XDG_CURRENT_DESKTOP sway
-  export_env XDG_CACHE_HOME      "${XDG_CACHE_HOME:-${HOME}/.cache}"
-  export_env XDG_CONFIG_HOME     "${XDG_CONFIG_HOME:-${HOME}/.config}"
-  export_env XDG_DATA_HOME       "${XDG_DATA_HOME:-${HOME}/.local/share}"
-  export_env XDG_RUNTIME_DIR     "${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
-  export_env XDG_STATE_HOME      "${XDG_STATE_HOME:-${HOME}/.local/state}"
-  export_env SSH_AUTH_SOCK       "${XDG_RUNTIME_DIR}/ssh-agent.socket"
+  export_env XDG_CACHE_HOME "${XDG_CACHE_HOME:-${HOME}/.cache}"
+  export_env XDG_CONFIG_HOME "${XDG_CONFIG_HOME:-${HOME}/.config}"
+  export_env XDG_DATA_HOME "${XDG_DATA_HOME:-${HOME}/.local/share}"
+  export_env XDG_RUNTIME_DIR "${XDG_RUNTIME_DIR:-/run/user/$(id -u)}"
+  export_env XDG_STATE_HOME "${XDG_STATE_HOME:-${HOME}/.local/state}"
+  export_env SSH_AUTH_SOCK "${XDG_RUNTIME_DIR}/ssh-agent.socket"
 
   systemctl --user set-environment "XDG_CURRENT_DESKTOP=${XDG_CURRENT_DESKTOP:?}"
 

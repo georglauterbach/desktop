@@ -1,13 +1,24 @@
-#! /bin/bash
+#! /usr/bin/env bash
 
-TIMEOUT=${1:-10}
+# Locks the screen and turns the outputs off after a timeout while it is locked.
+# Returns as soon as the screen is locked, not when it is unlocked again.
 
-swayidle \
+set -eE -u -o pipefail
+shopt -s inherit_errexit
+
+readonly TIMEOUT=${1:-10}
+
+function lock() {
+  swayidle \
     timeout "${TIMEOUT}" 'swaymsg output \* dpms off' \
-    resume               'swaymsg output \* dpms on'  \
-    &
+    resume 'swaymsg output \* dpms on' \
+    3>&- &
+  local swayidle_pid=${!}
 
-swaylock
-kill -TERM "${!}"
+  swaylock --ready-fd 3 || :
+  kill -TERM "${swayidle_pid}"
+}
 
-exit 0
+# swaylock writes a newline to the ready file descriptor once the screen is locked;
+# `read` fails if swaylock exits before that, e.g., because the screen is locked already
+read -r < <(lock 3>&1 >/dev/null 2>&1) || :
