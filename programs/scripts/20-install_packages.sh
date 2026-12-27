@@ -22,12 +22,13 @@ PACKAGES=(
   libvulkan1          # Vulkan loader
   vulkan-tools        # utilities for Vulkan
   # ? miscellaneous
-  dex          # desktop-file application launcher
-  git          # version control system
-  jq           # JSON processor (used by Sway key bindings)
-  libinput-bin # udev rules and helpers for libinput
-  rtkit        # userland real-time scheduling
-  wl-clipboard # clipboard access on Wayland (used for screenshots)
+  dex           # desktop-file application launcher
+  git           # version control system
+  jq            # JSON processor (used by Sway key bindings)
+  libinput-bin  # udev rules and helpers for libinput
+  libnotify-bin # notify-send (used for battery notifications)
+  rtkit         # userland real-time scheduling
+  wl-clipboard  # clipboard access on Wayland (used for screenshots)
   # wdisplays              # arrange displays on Wayland
   xdg-utils # common XDG utilities
 )

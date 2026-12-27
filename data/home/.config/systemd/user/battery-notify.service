@@ -1,0 +1,21 @@
+# > https://wiki.archlinux.org/title/Systemd/User
+#      https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html
+
+[Unit]
+Description=Battery Notify | Critical Notifications When the Battery Is Low
+Wants=swaync.service
+After=swaync.service graphical-session.target
+PartOf=graphical-session.target
+Requisite=graphical-session.target
+ConditionPathExists=/sys/class/power_supply/BAT0
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/__battery_notify
+StandardOutput=journal
+
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=sway-session.target
