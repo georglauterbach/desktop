@@ -10,7 +10,7 @@ dictionaryDefinitions: []
 dictionaries:
   - en_US
   - softwareTerms
-  - bash
+  - bash # `.editorconfig` always contains ShellCheck settings
 
 words:
   - allowlist
@@ -31,7 +31,3 @@ ignoreWords:
   - containerfile
   - containerfiles
   - tmpfs
-
-  # Shell
-  - pipefail
-  - shopt
