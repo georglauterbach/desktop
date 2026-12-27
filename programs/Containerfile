@@ -431,7 +431,7 @@ RUN __build gtk4-layer-shell meson_ninja \
 
 RUN __git_clone https://github.com/davatorium/rofi.git \
     __commit_id 26b115aad4e1927cabde616fbd3baf2a68ad166c
-RUN __git_clone https://gitlab.freedesktop.org/emersion/grim.git master
+RUN __git_clone https://gitlab.freedesktop.org/emersion/grim.git __tag v1.5.0
 RUN __git_clone https://github.com/emersion/slurp.git \
     __commit_id a3998d3ec79fbd85b81911f43010466b032ed0d9
 RUN __git_clone https://github.com/swaywm/swayidle.git \
@@ -442,12 +442,12 @@ RUN __git_clone https://github.com/kennylevinsen/wlsunset.git \
     __commit_id 0c8cc663d085388fa59efb7cbea8df8c8234c562
 RUN __git_clone https://github.com/ErikReider/SwayNotificationCenter.git \
     __commit_id 25044b7ba9880df4e443385516a7aabe8868e953
-RUN __git_clone https://codeberg.org/tytan652/door-knocker.git main
+RUN __git_clone https://codeberg.org/tytan652/door-knocker.git __tag 0.9.0
 
 RUN __git_clone https://github.com/alacritty/alacritty.git __tag v0.17.0
 RUN __git_clone https://github.com/JakeStanger/ironbar.git \
     __commit_id 06a691284f81eb520231fbf098981327f40b2431
-RUN __git_clone https://codeberg.org/LGFae/awww.git main
+RUN __git_clone https://codeberg.org/LGFae/awww.git __tag v0.12.1
 RUN __git_clone https://github.com/zefr0x/ianny.git \
     __commit_id 0bfa83210e3440707993732996597fdbcc56b98d
 RUN __git_clone https://github.com/blurrycat/lightctl.git \
