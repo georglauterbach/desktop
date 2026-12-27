@@ -1,9 +1,13 @@
 {
+  "disableNotifications": false,
+  "disableNotificationSoundIfNotAvailable": true,
+  "defaultNotificationUrgency": "normal",
+  "notificationMethod": "electron",
   "disableGpu": false,
   "electronCLIFlags": [
     [
       "enable-features",
-      "WebRtcPipeWireCamera,AcceleratedVideoDecodeLinuxGL,AcceleratedVideoDecodeLinuxZeroCopyGL,AcceleratedVideoEncoder"
+      "WebRTCPipeWireCapturer,WebRtcPipeWireCamera,AcceleratedVideoDecodeLinuxGL,AcceleratedVideoDecodeLinuxZeroCopyGL,AcceleratedVideoEncoder"
     ]
   ],
   "logConfig": {

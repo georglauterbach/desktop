@@ -14,11 +14,18 @@ USER 0
 WORKDIR /src
 
 ENV __INSTALLATION_PREFIX=/usr/local
+ENV __TOOLCHAIN_VERSION_UV=0.14.0
+ENV __TOOLCHAIN_SHA256_UV=5ef099434875a9c9178db4c6d058b829f9b0619aaf9258ee38dec848acc216b9
 ENV __TOOLCHAIN_VERSION_GO=1.27.3
+ENV __TOOLCHAIN_SHA256_GO=65efbc80fdc1fa2cd2631cad5b481777a68e8725f34e89f50fc6ac714e379b40
 ENV __TOOLCHAIN_VERSION_MESON=1.12.1
+ENV __TOOLCHAIN_VERSION_RUSTUP=1.29.4
+ENV __TOOLCHAIN_SHA256_RUSTUP=dd881cd289f588cae10e098b675fe77e2dc66cba7246a2ef2381f33a0f363c13
 ENV __TOOLCHAIN_VERSION_RUST=1.99.0
 ENV __TOOLCHAIN_VERSION_MOLD=3.0.0
+ENV __TOOLCHAIN_SHA256_MOLD=6c90d4a474c7c0409dfb575be03a5345878ac14fdba18de8b40fa58c60121189
 ENV __TOOLCHAIN_VERSION_DART_SASS=1.107.1
+ENV __TOOLCHAIN_SHA256_DART_SASS=6cefe78692d03ca53843394bb98de4dccf9a3d8ee5ece40be7316be852624003
 
 ENV CARGO_HOME=/root/.cache/rust/${__TOOLCHAIN_VERSION_RUST}/cargo/home
 ENV RUSTUP_HOME=/root/.cache/rust/${__TOOLCHAIN_VERSION_RUST}/rustup/home
@@ -33,7 +40,7 @@ RUN ln --symbolic --force --no-dereference "$(command -v bash)" "$(command -v sh
 # ----  Installation of General Packages  -------
 # -----------------------------------------------
 
-COPY commands/__apt_get commands/__apt_install commands/__log /root/.local/bin/
+COPY commands/__apt_get commands/__apt_install commands/__download commands/__log /root/.local/bin/
 
 RUN __apt_get update \
     && __apt_get dist-upgrade \
@@ -91,43 +98,49 @@ RUN __apt_get update \
 # ----  Toolchain Setup  ------------------------
 # -----------------------------------------------
 
-RUN __log info "Setting up UV (Python)"                                              \
-    && curl -sSfL https://astral.sh/uv/install.sh | sh                               \
-    && uv tool install "meson==${__TOOLCHAIN_VERSION_MESON}"                         \
+RUN __log info "Setting up UV (Python)" \
+    && UV_TARBALL="/root/.cache/uv-${__TOOLCHAIN_VERSION_UV}.tar.gz" \
+    && __download \
+        "https://github.com/astral-sh/uv/releases/download/${__TOOLCHAIN_VERSION_UV}/uv-x86_64-unknown-linux-gnu.tar.gz" \
+        "${__TOOLCHAIN_SHA256_UV}" "${UV_TARBALL}" \
+    && tar xf "${UV_TARBALL}" -C /root/.local/bin/ --strip-components=1 \
+    && uv tool install "meson==${__TOOLCHAIN_VERSION_MESON}" \
     \
-    && __log info "Setting up Rust"                                                  \
-    && { [ -d "${CARGO_HOME}" ] || curl -sSfL https://sh.rustup.rs                   \
-        | sh -s -- -y --default-toolchain "${__TOOLCHAIN_VERSION_RUST}" ; }          \
-    && rustup toolchain install "${__TOOLCHAIN_VERSION_RUST}"                        \
+    && __log info "Setting up Rust" \
+    && RUSTUP_INIT="/root/.cache/rustup-init-${__TOOLCHAIN_VERSION_RUSTUP}/rustup-init" \
+    && __download \
+        "https://static.rust-lang.org/rustup/archive/${__TOOLCHAIN_VERSION_RUSTUP}/x86_64-unknown-linux-gnu/rustup-init" \
+        "${__TOOLCHAIN_SHA256_RUSTUP}" "${RUSTUP_INIT}" \
+    && chmod +x "${RUSTUP_INIT}" \
+    && { [ -d "${CARGO_HOME}" ] || "${RUSTUP_INIT}" -y --default-toolchain "${__TOOLCHAIN_VERSION_RUST}" ; } \
+    && rustup toolchain install "${__TOOLCHAIN_VERSION_RUST}" \
     \
-    && __log info "Setting up Go"                                                    \
-    && mkdir -p "/root/.cache/go/${__TOOLCHAIN_VERSION_GO}"                          \
-    && { [ -e "/root/.cache/go/${__TOOLCHAIN_VERSION_GO}/go.tar.gz" ] ||             \
-        curl -sSfL -o "/root/.cache/go/${__TOOLCHAIN_VERSION_GO}/go.tar.gz"          \
-            "https://go.dev/dl/go${__TOOLCHAIN_VERSION_GO}.linux-amd64.tar.gz" ; }   \
-    && tar xf "/root/.cache/go/${__TOOLCHAIN_VERSION_GO}/go.tar.gz" -C /usr          \
+    && __log info "Setting up Go" \
+    && GO_TARBALL="/root/.cache/go/${__TOOLCHAIN_VERSION_GO}/go.tar.gz" \
+    && __download \
+        "https://go.dev/dl/go${__TOOLCHAIN_VERSION_GO}.linux-amd64.tar.gz" \
+        "${__TOOLCHAIN_SHA256_GO}" "${GO_TARBALL}" \
+    && tar xf "${GO_TARBALL}" -C /usr \
     \
-    && __log info "Setting up mold"                                                  \
-    && mkdir -p "/root/.cache/mold"                                                  \
-    && MOLD_TARBALL="mold-${__TOOLCHAIN_VERSION_MOLD}-x86_64-linux.tar.gz"           \
-    && { [ -e "/root/.cache/mold/${MOLD_TARBALL}" ] ||                               \
-        curl -sSfL -o "/root/.cache/mold/${MOLD_TARBALL}"                            \
-            "https://github.com/rui314/mold/releases/download/v${__TOOLCHAIN_VERSION_MOLD}/${MOLD_TARBALL}" ; } \
-    && tar xf "/root/.cache/mold/${MOLD_TARBALL}" -C /usr/ --strip-components=1      \
-    && ln -snf "$(command -v mold)" "$(command -v ld)"                               \
-    && mkdir -p /.cargo                                                              \
+    && __log info "Setting up mold" \
+    && MOLD_TARBALL="mold-${__TOOLCHAIN_VERSION_MOLD}-x86_64-linux.tar.gz" \
+    && __download \
+        "https://github.com/rui314/mold/releases/download/v${__TOOLCHAIN_VERSION_MOLD}/${MOLD_TARBALL}" \
+        "${__TOOLCHAIN_SHA256_MOLD}" "/root/.cache/mold/${MOLD_TARBALL}" \
+    && tar xf "/root/.cache/mold/${MOLD_TARBALL}" -C /usr/ --strip-components=1 \
+    && ln -snf "$(command -v mold)" "$(command -v ld)" \
+    && mkdir -p /.cargo \
     && echo "[target.'cfg(target_os = \"linux\")']"            >>/.cargo/config.toml \
     && echo "rustflags = [\"-C\", \"link-arg=-fuse-ld=mold\"]" >>/.cargo/config.toml \
     \
-    && __log info "Setting up Dart Sass"                                             \
-    && mkdir -p "/root/.cache/dart-sass"                                             \
-    && SASS_TARBALL="dart-sass-${__TOOLCHAIN_VERSION_DART_SASS}-linux-x64.tar.gz"    \
-    && { [ -e "/root/.cache/dart-sass/${SASS_TARBALL}" ] ||                          \
-        curl -sSfL -o "/root/.cache/dart-sass/${SASS_TARBALL}"                       \
-            "https://github.com/sass/dart-sass/releases/download/${__TOOLCHAIN_VERSION_DART_SASS}/${SASS_TARBALL}" ; } \
-    && tar xf "/root/.cache/dart-sass/${SASS_TARBALL}" -C /usr/                      \
+    && __log info "Setting up Dart Sass" \
+    && SASS_TARBALL="dart-sass-${__TOOLCHAIN_VERSION_DART_SASS}-linux-x64.tar.gz" \
+    && __download \
+        "https://github.com/sass/dart-sass/releases/download/${__TOOLCHAIN_VERSION_DART_SASS}/${SASS_TARBALL}" \
+        "${__TOOLCHAIN_SHA256_DART_SASS}" "/root/.cache/dart-sass/${SASS_TARBALL}" \
+    && tar xf "/root/.cache/dart-sass/${SASS_TARBALL}" -C /usr/ \
     \
-    && __log info "Setting up git"                                                   \
+    && __log info "Setting up git" \
     && git config --global advice.detachedHead false
 
 # -----------------------------------------------
@@ -416,27 +429,39 @@ RUN __build gtk4-layer-shell meson_ninja \
         -D introspection=true            \
         -D vapi=true
 
-RUN __git_clone https://github.com/davatorium/rofi.git next
+RUN __git_clone https://github.com/davatorium/rofi.git \
+    __commit_id 26b115aad4e1927cabde616fbd3baf2a68ad166c
 RUN __git_clone https://gitlab.freedesktop.org/emersion/grim.git master
-RUN __git_clone https://github.com/emersion/slurp.git master
-RUN __git_clone https://github.com/swaywm/swaybg.git master
-RUN __git_clone https://github.com/swaywm/swayidle.git master
-RUN __git_clone https://github.com/swaywm/swaylock.git master
-RUN __git_clone https://github.com/kennylevinsen/wlsunset.git master
-RUN __git_clone https://github.com/ErikReider/SwayNotificationCenter.git main
+RUN __git_clone https://github.com/emersion/slurp.git \
+    __commit_id a3998d3ec79fbd85b81911f43010466b032ed0d9
+RUN __git_clone https://github.com/swaywm/swayidle.git \
+    __commit_id 160ce90e53401b4978a9fbfa08d1124378fd929d
+RUN __git_clone https://github.com/swaywm/swaylock.git \
+    __commit_id 701a352e7eb03f5daf4252ea0a0f7aa437819b71
+RUN __git_clone https://github.com/kennylevinsen/wlsunset.git \
+    __commit_id 0c8cc663d085388fa59efb7cbea8df8c8234c562
+RUN __git_clone https://github.com/ErikReider/SwayNotificationCenter.git \
+    __commit_id 25044b7ba9880df4e443385516a7aabe8868e953
 RUN __git_clone https://codeberg.org/tytan652/door-knocker.git main
 
 RUN __git_clone https://github.com/alacritty/alacritty.git __tag v0.17.0
 RUN __git_clone https://github.com/JakeStanger/ironbar.git \
     __commit_id 06a691284f81eb520231fbf098981327f40b2431
 RUN __git_clone https://codeberg.org/LGFae/awww.git main
-RUN __git_clone https://github.com/zefr0x/ianny.git main
-RUN __git_clone https://github.com/blurrycat/lightctl.git main
-RUN __git_clone https://github.com/Satty-org/Satty.git main
-RUN __git_clone https://gitlab.com/w0lff/shikane.git master
-RUN __git_clone https://github.com/rafaelrc7/wayland-pipewire-idle-inhibit.git master
-RUN __git_clone https://github.com/russelltg/wl-screenrec.git main
-RUN __git_clone https://github.com/AMNatty/wleave.git main
+RUN __git_clone https://github.com/zefr0x/ianny.git \
+    __commit_id 0bfa83210e3440707993732996597fdbcc56b98d
+RUN __git_clone https://github.com/blurrycat/lightctl.git \
+    __commit_id 76a0cae059b8a0dd2348299bc468b21cc119395b
+RUN __git_clone https://github.com/Satty-org/Satty.git \
+    __commit_id cb05aea6eea22f1c630b4075b2de84e44978d78c
+RUN __git_clone https://gitlab.com/w0lff/shikane.git \
+    __commit_id 4f43c029a78c2ecdf4dad93356d93c977974cd56
+RUN __git_clone https://github.com/rafaelrc7/wayland-pipewire-idle-inhibit.git \
+    __commit_id 948aa87003f6c94080650804a6974182e5948ca1
+RUN __git_clone https://github.com/russelltg/wl-screenrec.git \
+    __commit_id 2c3ed26fdbd7e4ef685e2ded37834ec82c21417c
+RUN __git_clone https://github.com/AMNatty/wleave.git \
+    __commit_id 0cc1a0b94ba578a6d672978cfa3fba6d5eae800b
 
 # * 1. Default builds
 
@@ -456,10 +481,6 @@ RUN __build grim meson_ninja \
         -D bash-completions=true
 
 RUN __build slurp meson_ninja
-
-RUN __build swaybg meson_ninja \
-        -D gdk-pixbuf=enabled  \
-        -D man-pages=enabled
 
 RUN __build swayidle meson_ninja   \
         -D man-pages=enabled       \
@@ -492,7 +513,7 @@ RUN __build SwayNotificationCenter meson_ninja \
 RUN __apt_install desktop-file-utils
 RUN __build door-knocker meson_ninja
 
-# * 3. Custom builds
+# * 2. Custom builds
 
 RUN cd alacritty                                                                     \
     && cargo build --release --no-default-features --features=wayland                \
@@ -554,7 +575,7 @@ RUN cd wleave                \
     && cargo build --release \
     && install -s -Dm755 target/release/wleave -t "${__INSTALLATION_PREFIX}/bin/"
 
-# * 4. GNOME apps
+# * 3. GNOME apps
 
 RUN __git_clone https://gitlab.gnome.org/GNOME/gnome-disk-utility.git \
     __commit_id 3c9d9d8c75db5fd25699c8e22bedea553df06445

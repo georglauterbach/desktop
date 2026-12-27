@@ -5,14 +5,14 @@ shopt -s inherit_errexit
 
 function meson_ninja() {
   __log info "build(${BUILD_DIR}): configuring project"
-  meson setup build     \
-    --reconfigure       \
-    --backend=ninja     \
-    --clearcache        \
+  meson setup build \
+    --reconfigure \
+    --backend=ninja \
+    --clearcache \
     --buildtype=release \
-    --optimization=3    \
-    --strip             \
-    --warnlevel=0       \
+    --optimization=3 \
+    --strip \
+    --warnlevel=0 \
     --prefix="${__INSTALLATION_PREFIX:?}" "${@}"
 
   __log info "build(${BUILD_DIR}): building and installing project"
@@ -21,4 +21,7 @@ function meson_ninja() {
 
 readonly BUILD_DIR=${1:?Directory to build in is required}
 
-( cd "${BUILD_DIR}" ; shift 1 ; "${@}" ; )
+(
+  cd "${BUILD_DIR}"; shift 1
+  "${@}"
+)

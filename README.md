@@ -8,7 +8,7 @@
 | Theme         | See the ["Theme" section below](#theme)                                       |
 | Configuration | Files contained in [`data/home/`](data/home/) go into `${HOME}`               |
 | AsciiArt      | [patorjk](https://patorjk.com/software/taag/#p=display&f=ANSI%20Shadow&t=ART) |
-| Fonts         | See [`20-install_packages.sh`](programs/scripts/20-install_packages.sh), [`22-fonts.sh`](programs/scripts/22-fonts.sh), and [Nerd Fonts Icons](https://www.nerdfonts.com/cheat-sheet) |
+| Fonts         | See [`20-install_packages.sh`](programs/scripts/20-install_packages.sh), [`22-install_fonts.sh`](programs/scripts/22-install_fonts.sh), and [Nerd Fonts Icons](https://www.nerdfonts.com/cheat-sheet) |
 
 ## Programs
 
@@ -22,12 +22,14 @@ Perform the following steps for a system installation:
     ```console
     $ curl -sSfL -o "${HOME}/.local/bin/lief-patchelf" \
         https://github.com/georglauterbach/desktop/releases/download/system-theme/lief-patchelf
+    $ sha256sum --check <<<"f0100e563c77067d3d6aa9be5a5c29fe9799790b67b91e6f1564236c6c062116  ${HOME}/.local/bin/lief-patchelf"
     $ chmod +x "${HOME}/.local/bin/lief-patchelf"
     ```
-3. Run the scripts in [`programs/scripts/`](./programs/scripts/) one after another in the [`programs/`](./programs/) directory, either manually or with [`just`](https://github.com/casey/just)
+3. Run the scripts in [`programs/scripts/`](./programs/scripts/) one after another in the [`programs/`](./programs/) directory, either manually or with [`just`](https://github.com/casey/just); skip `19-run_interactive.sh` (for debugging) and `99-clean.sh` (removes the installation)
 4. Configure SwayFX by adjusting `${HOME}/.config/sway/config` (e.g., enable user configuration includes)
 5. Configure [shikane](https://gitlab.com/w0lff/shikane) by running `shikanectl export default >"${HOME}/.config/shikane/config.toml" && systemctl --user restart shikane`
 6. Copy [wleave's icons](https://github.com/AMNatty/wleave/tree/development/icons) to `/usr/local/share/wleave/icons/`
+7. Log into SwayFX and run `theme light` or `theme dark`; this also creates the links to the active themes of Alacritty, swaylock and wleave
 
 ### Packages Built From Source
 
@@ -50,6 +52,8 @@ The following packages are built from source:
 15. Screen Recordings: [wl-screenrec](https://github.com/russelltg/wl-screenrec)
 16. Portal Checker: [door-knocker](https://codeberg.org/tytan652/door-knocker)
 17. XDG Desktop Portals: [xdg-desktop-portal](https://github.com/flatpak/xdg-desktop-portal), [xdg-desktop-portal-wlr](https://github.com/emersion/xdg-desktop-portal-wlr) & [xdg-desktop-portal-gtk](https://github.com/flatpak/xdg-desktop-portal-gtk)
+18. Audio & Video: [PipeWire](https://gitlab.freedesktop.org/pipewire/pipewire) & [WirePlumber](https://gitlab.freedesktop.org/pipewire/wireplumber)
+19. GNOME Applications: [Nautilus](https://gitlab.gnome.org/GNOME/nautilus), [Disks](https://gitlab.gnome.org/GNOME/gnome-disk-utility) & [gnome-keyring](https://gitlab.gnome.org/GNOME/gnome-keyring)
 
 ## Theme
 

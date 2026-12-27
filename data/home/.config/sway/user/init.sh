@@ -1,6 +1,6 @@
 #! /usr/bin/env bash
 
-systemd_start_user_service wlsunset
+systemctl --user start wlsunset.service
 
 ssh-add "${HOME}/.ssh/keys/github" &>/dev/null
 ssh-add "${HOME}/.ssh/keys/gitlab" &>/dev/null
