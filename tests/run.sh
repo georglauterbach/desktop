@@ -144,7 +144,34 @@ function test_theme() {
   if theme dark &>/dev/null; then fail 'a failed update was not reported'; fi
 }
 
-for TEST in test_git_clone test_download test_way_lock test_theme; do
+function test_battery_notify() {
+  local battery=${TEST_DIR}/battery
+  mkdir "${battery}"
+  export BATTERY_STATES=${TEST_DIR}/battery_states
+  printf '%s\n' '10 Discharging' '9 Discharging' '5 Discharging' '4 Discharging' \
+    '4 Charging' '8 Discharging' >"${BATTERY_STATES}"
+  echo 11 >"${battery}/capacity"
+  echo Discharging >"${battery}/status"
+
+  stub notify-send
+  # each call applies the next battery state; the script ends after the last one
+  # shellcheck disable=SC2016 # expanded when the stub runs
+  stub sleep 'read -r capacity status <"${BATTERY_STATES}" || exit 1
+    sed --in-place 1d "${BATTERY_STATES}"
+    echo "${capacity}" >"${HOME}/../battery/capacity"
+    echo "${status}" >"${HOME}/../battery/status"'
+
+  : >"${CALLS}"
+  timeout 5 __battery_notify "${battery}" || :
+  rm "${STUBS}/sleep"
+
+  # once per threshold, and again after the battery was charged
+  assert_equal "$(grep --only-matching '[0-9]*% remaining' "${CALLS}" | tr '\n' ' ')" \
+    '10% remaining 5% remaining 8% remaining '
+  assert_equal "$(grep --count --regexp='--urgency=critical' "${CALLS}")" 3
+}
+
+for TEST in test_git_clone test_download test_way_lock test_theme test_battery_notify; do
   "${TEST}"
   printf 'passed: %s\n' "${TEST}"
 done
